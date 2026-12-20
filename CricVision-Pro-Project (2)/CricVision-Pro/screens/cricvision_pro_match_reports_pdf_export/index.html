@@ -1,0 +1,528 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CricVision Pro — Match Reports &amp; PDF Export</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#006C49',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#10B981',
+        'light-on-primary-container': '#00422B',
+        'light-secondary': '#00668A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#40C2FD',
+        'light-on-secondary-container': '#004D6A',
+        'light-tertiary': '#855300',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E29100',
+        'light-on-tertiary-container': '#523200',
+        'light-error': '#B91A24',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD7',
+        'light-on-error-container': '#930013',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#111C2D',
+        'light-surface': '#F9F9FF',
+        'light-surface-dim': '#CFDAF2',
+        'light-surface-bright': '#F9F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F3FF',
+        'light-surface-container': '#E7EEFF',
+        'light-surface-container-high': '#DEE8FF',
+        'light-surface-container-highest': '#D8E3FB',
+        'light-on-surface': '#111C2D',
+        'light-surface-variant': '#D7E6DB',
+        'light-on-surface-variant': '#3C4A42',
+        'light-outline': '#6C7A71',
+        'light-outline-variant': '#BBCABF',
+        'light-inverse-surface': '#263143',
+        'light-inverse-on-surface': '#ECF1FF',
+        'light-inverse-primary': '#4EDEA3',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#4EDEA3',
+        'dark-on-primary': '#003824',
+        'dark-primary-container': '#10B981',
+        'dark-on-primary-container': '#00422B',
+        'dark-secondary': '#7BD0FF',
+        'dark-on-secondary': '#00354A',
+        'dark-secondary-container': '#00A6E0',
+        'dark-on-secondary-container': '#00374D',
+        'dark-tertiary': '#FFB95F',
+        'dark-on-tertiary': '#472A00',
+        'dark-tertiary-container': '#E29100',
+        'dark-on-tertiary-container': '#523200',
+        'dark-error': '#FFB3AD',
+        'dark-on-error': '#68000A',
+        'dark-error-container': '#930013',
+        'dark-on-error-container': '#FFDAD7',
+        'dark-background': '#081425',
+        'dark-on-background': '#D8E3FB',
+        'dark-surface': '#081425',
+        'dark-surface-dim': '#081425',
+        'dark-surface-bright': '#2F3A4C',
+        'dark-surface-container-lowest': '#040E1F',
+        'dark-surface-container-low': '#111C2D',
+        'dark-surface-container': '#152031',
+        'dark-surface-container-high': '#1F2A3C',
+        'dark-surface-container-highest': '#2A3548',
+        'dark-on-surface': '#D8E3FB',
+        'dark-surface-variant': '#3C4A42',
+        'dark-on-surface-variant': '#BBCABF',
+        'dark-outline': '#86948A',
+        'dark-outline-variant': '#3C4A42',
+        'dark-inverse-surface': '#D8E3FB',
+        'dark-inverse-on-surface': '#263143',
+        'dark-inverse-primary': '#006C49',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '10px',
+        'xl': '14px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '12px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '90ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface font-body text-body-md antialiased">
+<style id="cricvision-global-nav-style">
+#cv-global-nav{position:sticky;top:0;z-index:99999;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;background:#081525;border-bottom:1px solid #29445f;font:600 13px/1.3 Arial,sans-serif;box-shadow:0 4px 16px #0003}
+#cv-global-nav .cv-brand{color:#e7f4ff;font-weight:800;margin-right:10px;letter-spacing:.3px}
+#cv-global-nav a{color:#c5d7e8;text-decoration:none;padding:8px 10px;border:1px solid #29445f;border-radius:7px}
+#cv-global-nav a:hover,#cv-global-nav a[aria-current="page"]{background:#17443f;color:#70f0c2;border-color:#38c99a}
+</style>
+<nav id="cv-global-nav" aria-label="CricVision Pro navigation">
+<span class="cv-brand">CRICVISION PRO</span>
+<a href="../../index.html">Home</a>
+<a href="../cricvision_pro_match_analysis_workbench/index.html">Dashboard</a>
+<a href="../cricvision_pro_event_tagging_panel/index.html">Event Tagging</a>
+<a href="../cricvision_pro_pitch_map_wagon_wheel/index.html">Pitch &amp; Wagon Wheel</a>
+<a href="../cricvision_pro_match_reports_pdf_export/index.html">Reports</a>
+<a href="../cricvision_pro_match_setup_analyst_login/index.html">Match Setup</a>
+</nav>
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Suite Header -->
+    <header class="bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">sports_cricket</span>
+          </span>
+          <div>
+            <h1 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface leading-tight" data-design-text-token="title-md">CricVision Pro</h1>
+            <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">BCCI · RANJI TROPHY · RCA STUDIO</p>
+          </div>
+        </div>
+
+        <div class="h-6 w-px bg-light-outline-variant dark:bg-dark-outline-variant hidden sm:block"></div>
+
+        <nav aria-label="Primary suite navigation" class="hidden lg:flex items-center gap-gutter-xs p-gutter-xs rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant">
+          <a href="../cricvision_pro_match_analysis_workbench/index.html" class="px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md">Workbench</a>
+          <a href="../cricvision_pro_event_tagging_panel/index.html" class="px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md">Event Tagging</a>
+          <a href="../cricvision_pro_pitch_map_wagon_wheel/index.html" class="px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md">Pitch &amp; Wagon</a>
+          <a href="../cricvision_pro_match_reports_pdf_export/index.html" class="px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-primary dark:text-dark-primary font-label text-label-md">Match Reports</a>
+          <a href="../cricvision_pro_match_setup_analyst_login/index.html" class="px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md">Setup &amp; Login</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded px-gutter-md py-gutter-xs">
+          <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">RAJ vs MUM · Ranji Elite</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">SMS Stadium, Jaipur</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded px-gutter-md py-gutter-xs">
+          <span class="w-2 h-2 rounded-full bg-light-primary dark:bg-dark-primary"></span>
+          <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="mono-sm">DOSSIER SYNCED</span>
+          <span class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-md">DAY 2 · SESS 2</span>
+        </div>
+        <div class="bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant rounded px-gutter-md py-gutter-xs">
+          <span class="font-mono text-mono-md text-light-tertiary dark:text-dark-tertiary tabular-nums" data-design-text-token="mono-md">RAJ 248/4 (68.2)</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Reports & Export Workspace -->
+    <main class="flex-1 grid grid-cols-1 xl:grid-cols-12 gap-gutter-md p-gutter-md">
+
+      <!-- Left 8 Cols: Analyst Dossier Preview, Key Turning Points, Bowling Spells & Ball-by-Ball Data -->
+      <div class="xl:col-span-8 flex flex-col gap-gutter-md">
+
+        <!-- Dossier View Switcher -->
+        <section class="bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">BCCI &amp; RCA Analyst Dossier</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Print-ready tactical summary, spell cards &amp; synced ball-by-ball telemetry</p>
+          </div>
+          <div role="tablist" aria-label="Report section tabs" class="inline-flex flex-wrap items-center gap-gutter-xs p-gutter-xs rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant">
+            <button role="tab" id="tab-dossier" aria-selected="true" onclick="switchReportTab(&#39;dossier&#39;)" class="px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-primary dark:text-dark-primary font-label text-label-md">Full Dossier</button>
+            <button role="tab" id="tab-turning" aria-selected="false" onclick="switchReportTab(&#39;turning&#39;)" class="px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md hover:text-light-on-surface dark:hover:text-dark-on-surface">Turning Points</button>
+            <button role="tab" id="tab-spells" aria-selected="false" onclick="switchReportTab(&#39;spells&#39;)" class="px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md hover:text-light-on-surface dark:hover:text-dark-on-surface">Spell Cards</button>
+            <button role="tab" id="tab-csv" aria-selected="false" onclick="switchReportTab(&#39;csv&#39;)" class="px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md hover:text-light-on-surface dark:hover:text-dark-on-surface">Ball-by-Ball</button>
+          </div>
+        </section>
+
+        <!-- Printable Analyst Dossier Sheet -->
+        <section id="panel-dossier" class="bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-start justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">OFFICIAL RCA / BCCI MATCH DOSSIER · DOC #RANJI-26-042</span>
+              <h3 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-sm">Rajasthan vs Mumbai — Elite Group A, Day 2</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Sawai Mansingh Stadium, Jaipur · Pitch: Firm Red Soil, 4.2mm Grass · Analyst: R. Rathore (RCA-042)</p>
+            </div>
+            <div class="bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded px-gutter-md py-gutter-sm text-right">
+              <span class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">1ST INNINGS</span>
+              <span class="font-mono text-headline-sm text-light-tertiary dark:text-dark-tertiary tabular-nums">248 / 4</span>
+              <span class="block font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">68.2 OV · RR 3.63</span>
+            </div>
+          </div>
+
+          <!-- Top KPI Strip -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+            <div class="bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-md">
+              <span class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">TOP SCORER</span>
+              <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Deepak Hooda</span>
+              <span class="block font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums">84* (112) · 10×4, 2×6</span>
+            </div>
+            <div class="bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-md">
+              <span class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">LEAD BOWLER</span>
+              <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Shardul Thakur</span>
+              <span class="block font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums">16.2-3-58-2 · 3.55</span>
+            </div>
+            <div class="bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-md">
+              <span class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">SEAM DEVIATION</span>
+              <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Avg 1.18° Off</span>
+              <span class="block font-mono text-mono-sm text-light-tertiary dark:text-dark-tertiary tabular-nums">PEAK 1.84° (OV 52)</span>
+            </div>
+            <div class="bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-md">
+              <span class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">FALSE SHOT %</span>
+              <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">16.8% Overall</span>
+              <span class="block font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">PACE 21% · SPIN 11%</span>
+            </div>
+          </div>
+
+          <!-- Analyst Tactical Notes -->
+          <div class="bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+            <h4 class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">Tactical Executive Summary</h4>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Rajasthan stabilized after an early 34/2 collapse against Shardul Thakur&#39;s wobble-seam spell. Deepak Hooda (84*) and Mahipal Lomror (46*) added an unbroken 92-run 5th-wicket stand by targeting the mid-wicket and cover-drive pockets when Mumbai&#39;s spinners drifted onto middle-leg. Second new ball due in 11.4 overs; RCA coaching staff advised maintaining a 4th-stump leave channel outside off.
+            </p>
+          </div>
+        </section>
+
+        <!-- Key Turning Points & Bowling Spell Cards -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md">
+          <!-- Key Turning Points -->
+          <section id="panel-turning" class="bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <h3 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Key Turning Points</h3>
+              <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums">4 BOOKMARKS</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <article class="bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-sm flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <span class="font-mono text-mono-sm text-light-error dark:text-dark-error tabular-nums">OV 12.4 · WICKET · 00:48:19</span>
+                  <p class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">S. Thakur removes Y. Kothari (caught behind)</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">136.4 km/h, 1.42° away seam from 6.1m good length.</p>
+                </div>
+                <span class="font-mono text-mono-sm text-light-tertiary dark:text-dark-tertiary tabular-nums">-14% WP</span>
+              </article>
+
+              <article class="bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-sm flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums">OV 38.2 · DRS RETAINED · 01:32:04</span>
+                  <p class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">D. Hooda LBW overturned on height</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Ball-tracking projected clearing off-stump bail by 11mm.</p>
+                </div>
+                <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums">+11% WP</span>
+              </article>
+
+              <article class="bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-sm flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums">OV 54.6 · 100-RUN STAND · 02:01:47</span>
+                  <p class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">Hooda &amp; Lomror counter-attack vs Kotian</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">18 runs in 12 balls; 3 lofted drives over extra cover.</p>
+                </div>
+                <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums">+16% WP</span>
+              </article>
+            </div>
+          </section>
+
+          <!-- Bowling Spell Cards -->
+          <section id="panel-spells" class="bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <h3 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Bowling Spell Cards</h3>
+              <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums">MUMBAI ATTACK</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <article class="bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-sm flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">Shardul Thakur (RFM)</span>
+                  <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums">16.2 - 3 - 58 - 2</span>
+                </div>
+                <div class="flex items-center justify-between font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+                  <span>AVG 134.8 km/h</span>
+                  <span>DOT 68%</span>
+                  <span>FALSE 23%</span>
+                </div>
+              </article>
+
+              <article class="bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-sm flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">Mohit Avasthi (RF)</span>
+                  <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums">15.0 - 2 - 64 - 1</span>
+                </div>
+                <div class="flex items-center justify-between font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+                  <span>AVG 137.1 km/h</span>
+                  <span>DOT 61%</span>
+                  <span>FALSE 19%</span>
+                </div>
+              </article>
+
+              <article class="bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-sm flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">Tanush Kotian (OB)</span>
+                  <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums">22.0 - 4 - 72 - 1</span>
+                </div>
+                <div class="flex items-center justify-between font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+                  <span>AVG 86.4 km/h</span>
+                  <span>DRIFT 1.6°</span>
+                  <span>TURN 3.2°</span>
+                </div>
+              </article>
+            </div>
+          </section>
+        </div>
+
+        <!-- Ball-by-Ball Export Preview Table -->
+        <section id="panel-csv" class="bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h3 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Ball-by-Ball Telemetry Preview (CSV / JSON)</h3>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">410 DELIVERIES INDEXED</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  <th class="py-gutter-xs pr-gutter-md">OVER</th>
+                  <th class="py-gutter-xs pr-gutter-md">BOWLER</th>
+                  <th class="py-gutter-xs pr-gutter-md">BATTER</th>
+                  <th class="py-gutter-xs pr-gutter-md">SPEED</th>
+                  <th class="py-gutter-xs pr-gutter-md">LINE / LENGTH</th>
+                  <th class="py-gutter-xs pr-gutter-md">OUTCOME</th>
+                  <th class="py-gutter-xs">CLIP ID</th>
+                </tr>
+              </thead>
+              <tbody class="font-mono text-mono-sm tabular-nums divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+                <tr>
+                  <td class="py-gutter-xs pr-gutter-md">68.2</td>
+                  <td class="py-gutter-xs pr-gutter-md font-body">S. Thakur</td>
+                  <td class="py-gutter-xs pr-gutter-md font-body">D. Hooda</td>
+                  <td class="py-gutter-xs pr-gutter-md text-light-secondary dark:text-dark-secondary">135.2 km/h</td>
+                  <td class="py-gutter-xs pr-gutter-md font-body">4th Stump / Good</td>
+                  <td class="py-gutter-xs pr-gutter-md text-light-primary dark:text-dark-primary">4 · Cover Drive</td>
+                  <td class="py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">CLIP-6802</td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-xs pr-gutter-md">68.1</td>
+                  <td class="py-gutter-xs pr-gutter-md font-body">S. Thakur</td>
+                  <td class="py-gutter-xs pr-gutter-md font-body">D. Hooda</td>
+                  <td class="py-gutter-xs pr-gutter-md text-light-secondary dark:text-dark-secondary">133.8 km/h</td>
+                  <td class="py-gutter-xs pr-gutter-md font-body">Off Stump / Good</td>
+                  <td class="py-gutter-xs pr-gutter-md">0 · Forward Def</td>
+                  <td class="py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">CLIP-6801</td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-xs pr-gutter-md">67.6</td>
+                  <td class="py-gutter-xs pr-gutter-md font-body">T. Kotian</td>
+                  <td class="py-gutter-xs pr-gutter-md font-body">M. Lomror</td>
+                  <td class="py-gutter-xs pr-gutter-md text-light-secondary dark:text-dark-secondary">87.1 km/h</td>
+                  <td class="py-gutter-xs pr-gutter-md font-body">Middle / Full</td>
+                  <td class="py-gutter-xs pr-gutter-md text-light-tertiary dark:text-dark-tertiary">1 · On Drive</td>
+                  <td class="py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">CLIP-6706</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right 4 Cols: Export Builder & Queue -->
+      <aside class="xl:col-span-4 bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Export Builder</h2>
+            <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">STUDIO QUEUE</span>
+          </div>
+
+          <!-- Included Modules Checklist -->
+          <div class="bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">DOSSIER MODULES</span>
+            <label class="flex items-center justify-between cursor-pointer">
+              <span class="font-body text-body-sm">Innings Summary &amp; Turning Points</span>
+              <input type="checkbox" checked class="rounded bg-light-surface-container-highest dark:bg-dark-surface-container-highest border-light-outline-variant dark:border-dark-outline-variant text-light-primary dark:text-dark-primary">
+            </label>
+            <label class="flex items-center justify-between cursor-pointer">
+              <span class="font-body text-body-sm">Pitch Map &amp; Wagon Wheel SVGs</span>
+              <input type="checkbox" checked class="rounded bg-light-surface-container-highest dark:bg-dark-surface-container-highest border-light-outline-variant dark:border-dark-outline-variant text-light-primary dark:text-dark-primary">
+            </label>
+            <label class="flex items-center justify-between cursor-pointer">
+              <span class="font-body text-body-sm">Bowling Spell &amp; Biomechanics Cards</span>
+              <input type="checkbox" checked class="rounded bg-light-surface-container-highest dark:bg-dark-surface-container-highest border-light-outline-variant dark:border-dark-outline-variant text-light-primary dark:text-dark-primary">
+            </label>
+            <label class="flex items-center justify-between cursor-pointer">
+              <span class="font-body text-body-sm">DRS &amp; Match Referee Review Notes</span>
+              <input type="checkbox" checked class="rounded bg-light-surface-container-highest dark:bg-dark-surface-container-highest border-light-outline-variant dark:border-dark-outline-variant text-light-primary dark:text-dark-primary">
+            </label>
+          </div>
+
+          <!-- Export Actions -->
+          <div class="flex flex-col gap-gutter-sm">
+            <button type="button" onclick="queueExport(&#39;PDF Analyst Dossier (RAJ vs MUM)&#39;, &#39;14.2 MB&#39;)" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">picture_as_pdf</span>
+              <span>Generate PDF Dossier</span>
+            </button>
+            <button type="button" onclick="queueExport(&#39;CSV Ball-by-Ball Telemetry&#39;, &#39;1.8 MB&#39;)" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">table_view</span>
+              <span>Compile CSV Ball-by-Ball</span>
+            </button>
+            <button type="button" onclick="queueExport(&#39;JSON Hawk-Eye &amp; Pose Stream&#39;, &#39;6.4 MB&#39;)" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">data_object</span>
+              <span>Compile JSON Telemetry</span>
+            </button>
+            <button type="button" onclick="queueExport(&#39;MP4 Multi-Cam Highlight Reel&#39;, &#39;184 MB&#39;)" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-secondary dark:text-dark-secondary border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">movie</span>
+              <span>Render Highlight Reel</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Export Job Queue -->
+        <div class="bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">RECENT STUDIO EXPORTS</span>
+            <span id="export-status-pill" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">READY</span>
+          </div>
+          <div id="export-queue-list" class="flex flex-col gap-gutter-xs font-mono text-mono-sm">
+            <div class="flex items-center justify-between py-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant">
+              <span class="text-light-on-surface dark:text-dark-on-surface">Session1_Dossier.pdf</span>
+              <span class="text-light-primary dark:text-dark-primary">SYNCED</span>
+            </div>
+            <div class="flex items-center justify-between py-gutter-xs">
+              <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Day1_BallByBall.csv</span>
+              <span class="text-light-secondary dark:text-dark-secondary">ARCHIVED</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    function switchReportTab(tab) {
+      const tabs = ['dossier', 'turning', 'spells', 'csv'];
+      tabs.forEach((t) => {
+        const btn = document.getElementById('tab-' + t);
+        const active = t === tab;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.className = active
+          ? 'px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-primary dark:text-dark-primary font-label text-label-md'
+          : 'px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md hover:text-light-on-surface dark:hover:text-dark-on-surface';
+      });
+      const target = document.getElementById('panel-' + tab);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function queueExport(label, size) {
+      const pill = document.getElementById('export-status-pill');
+      const list = document.getElementById('export-queue-list');
+      pill.textContent = 'COMPILING...';
+      const row = document.createElement('div');
+      row.className = 'flex items-center justify-between py-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant';
+      row.innerHTML = `<span class="text-light-on-surface dark:text-dark-on-surface truncate pr-gutter-sm">${label}</span><span class="text-light-tertiary dark:text-dark-tertiary tabular-nums">${size}</span>`;
+      list.prepend(row);
+      setTimeout(() => {
+        pill.textContent = 'READY · CANVAS TOOLBAR';
+      }, 650);
+    }
+  </script>
+
+
+<script id="cv-global-nav-script">
+(()=>{const path=location.pathname;document.querySelectorAll('#cv-global-nav a').forEach(a=>{if(a.href===location.href)a.setAttribute('aria-current','page')})})();
+</script>
+</body></html>
